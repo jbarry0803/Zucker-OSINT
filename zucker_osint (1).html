@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT — Anita G. Zucker — Project Atlas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root { --bg:#0a0c14; --surface:#10121c; --border:#1e2035; --blue:#0077FF; --teal:#00C9A7; --red:#d44; --amber:#d4860b; --text:#d8d8e8; --dim:#888898; --faint:#555568; --bright:#f0f0ff; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;line-height:1.7;max-width:1100px;margin:0 auto;padding:32px 24px}
+h1{font-size:24px;color:var(--bright);margin-bottom:4px}
+h2{font-size:17px;color:var(--blue);margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+h3{font-size:13px;color:var(--teal);margin:16px 0 6px;text-transform:uppercase;letter-spacing:0.1em;font-family:'IBM Plex Mono',monospace}
+.sub{color:var(--dim);font-size:11px;margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin:10px 0}
+.card-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:600;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.05em}
+.tag-green{background:rgba(0,201,167,0.15);color:var(--teal);border:1px solid rgba(0,201,167,0.25)}
+.tag-red{background:rgba(212,68,68,0.15);color:var(--red);border:1px solid rgba(212,68,68,0.25)}
+.tag-amber{background:rgba(212,160,11,0.15);color:var(--amber);border:1px solid rgba(212,160,11,0.25)}
+.tag-blue{background:rgba(0,119,255,0.15);color:var(--blue);border:1px solid rgba(0,119,255,0.25)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+th{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--faint);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);background:var(--surface)}
+td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:hover td{background:rgba(255,255,255,0.01)}
+strong{color:var(--bright)}
+.source{font-size:10px;color:var(--faint);font-style:italic}
+.implication{background:rgba(0,119,255,0.05);border-left:3px solid var(--blue);padding:12px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+.implication strong{color:var(--blue)}
+.warning{background:rgba(212,68,68,0.05);border-left:3px solid var(--red);padding:12px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+.positive{background:rgba(0,201,167,0.05);border-left:3px solid var(--teal);padding:12px 16px;margin:10px 0;border-radius:0 6px 6px 0}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<p style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--red);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px">Private & Confidential — Project Atlas — OSINT Workstream</p>
+<h1>Anita G. Zucker — Counterparty Intelligence Profile</h1>
+<p class="sub">Prepared for Project Atlas. All information from public sources: SEC filings, press reports, Wikipedia, LinkedIn, court filings, Forbes, political donation records. Last updated April 2026.</p>
+
+<h2>1. Subject Overview</h2>
+
+<div class="grid">
+<div class="card">
+<div class="card-title">Personal</div>
+<strong>Name:</strong> Anita G. Zucker (née Goldberg)<br>
+<strong>Born:</strong> c. 1951/1952, Charleston, South Carolina<br>
+<strong>Heritage:</strong> Daughter of Holocaust survivors Rose and Carl Goldberg<br>
+<strong>Education:</strong> BA Education, University of Florida; MA Education, University of North Florida<br>
+<strong>Early career:</strong> Elementary school teacher for 10+ years before entering business<br>
+<strong>Residence:</strong> Charleston, South Carolina<br>
+<strong>Marital status:</strong> Widow of Jerry Zucker (d. April 2008, brain tumour). Three children: Jonathan (President, InterTech), Andrea Muzin, Jeffrey (cannabis entrepreneur)
+</div>
+<div class="card">
+<div class="card-title">Wealth & Business</div>
+<strong>Net worth:</strong> ~$2.2bn (Forbes 2025). South Carolina's only billionaire<br>
+<strong>Primary vehicle:</strong> The InterTech Group, Inc. — family-owned holding company, North Charleston, SC<br>
+<strong>InterTech revenue:</strong> ~$3bn. ~15,000 employees globally<br>
+<strong>Sectors:</strong> Specialty chemicals, elastomers, aerospace parts, real estate, restaurants, energy, sports<br>
+<strong>Other assets:</strong> Carolina Ice Palace, South Carolina Stingrays (ECHL hockey), Tristan restaurant (Charleston)<br>
+<strong>FIH holding:</strong> 3,596,553 shares = 28.7% via Article 6 Marital Trust. Board rep: R.B. Johnston
+</div>
+</div>
+
+<h2>2. The Trust Structure</h2>
+
+<div class="card">
+<div class="card-title">Legal Architecture</div>
+<strong>Entity:</strong> The Article 6 Marital Trust, created under the First Amended and Restated Jerry Zucker Revocable Trust, dated April 2, 2007<br>
+<strong>Trustee:</strong> Anita G. Zucker (sole trustee)<br>
+<strong>Trust type:</strong> Marital / QTIP-style. Became irrevocable on Jerry Zucker's death (April 2008)<br>
+<strong>Powers:</strong> Anita has <strong>sole voting, investment, and dispositive power</strong> over all trust assets. No beneficiary consent required for investment decisions.<br>
+<strong>Investment vehicle:</strong> TIGH II, LLC — a Delaware LLC owned by InterTech, which is owned by the Marital Trust. TIGH II holds the public equity portfolio including FIH.<br><br>
+<span class="source">Source: SEC Form 13D filings (Bowl America, American Shared Hospital Services, Corning Natural Gas, Unitil, Community Bancorp)</span>
+</div>
+
+<div class="implication">
+<strong>Implication for Project Atlas:</strong> Anita Zucker can authorise a sale of the FIH shares unilaterally. There is no trust committee, no co-trustee, no beneficiary veto. The decision tree is: one person (Anita) → one advisor (Johnston) → done. This dramatically simplifies the negotiation channel compared to a multi-trustee or institutional blocker.
+</div>
+
+<h2>3. Investment Pattern — Full SEC 13D Portfolio</h2>
+
+<table>
+<tr><th>Company</th><th>Sector</th><th>Holding</th><th>Dates</th><th>Outcome</th><th>Pattern</th></tr>
+<tr><td><strong>FIH Group PLC</strong></td><td>UK conglomerate</td><td>28.7%</td><td>Long-held (Jerry era)</td><td>Active — board seat via Johnston</td><td>Board representation</td></tr>
+<tr><td><strong>Fyffes plc</strong></td><td>Irish produce / banana</td><td>~5-10%</td><td>Pre-2017</td><td>Gave <strong>irrevocable undertaking</strong> for Sumitomo €751m acquisition. Johnston on Fyffes board.</td><td><span class="tag tag-green">Sold at premium</span></td></tr>
+<tr><td><strong>Bowl America</strong></td><td>US bowling / leisure RE</td><td>7.4% (Class A)</td><td>2019-2021</td><td>Opposed Bowlero takeunder. Filed class action. Considered competing bid. $2.2m settlement won.</td><td><span class="tag tag-red">Fought undervaluation</span></td></tr>
+<tr><td><strong>Hudson's Bay Co.</strong></td><td>Canadian retail</td><td>100% (via InterTech)</td><td>2006-2008</td><td>Jerry acquired for ~$1bn. Anita sold to NRDC after Jerry's death. "Tremendous return." Johnston was CEO of HBC.</td><td><span class="tag tag-green">Bought & sold profitably</span></td></tr>
+<tr><td><strong>American Shared Hospital</strong></td><td>US healthcare services</td><td>5%+ (via TIGH II)</td><td>2024</td><td>Acquired for investment. Filed 13D Nov 2024. Boilerplate "may explore alternatives incl extraordinary transaction."</td><td><span class="tag tag-blue">Active position</span></td></tr>
+<tr><td><strong>Unitil Corp</strong></td><td>US utility (NH/MA)</td><td>5.1%</td><td>2011-2014</td><td>Built position via open market. Filed 13D. Eventually reduced to 3.8%.</td><td><span class="tag tag-amber">Passive → reduced</span></td></tr>
+<tr><td><strong>Corning Natural Gas</strong></td><td>US gas utility (NY)</td><td>7-10%</td><td>2012+</td><td>Purchased directly from issuer. Increased position. 13D filed.</td><td><span class="tag tag-blue">Active position</span></td></tr>
+<tr><td><strong>Community Bancorp (VT)</strong></td><td>US community bank</td><td>5.2%</td><td>2014+</td><td>Purchased via trust. $3m invested. 13D filed.</td><td><span class="tag tag-blue">Active position</span></td></tr>
+<tr><td><strong>FR Bison Holdings</strong></td><td>US industrial</td><td>Significant</td><td>2016</td><td>Entered <strong>Support Agreement</strong> for merger. Agreed to vote in favour.</td><td><span class="tag tag-green">Supported M&A</span></td></tr>
+<tr><td><strong>Optical Cable Corp</strong></td><td>US tech/telecom</td><td>13D filed</td><td>Various</td><td>13D on record</td><td><span class="tag tag-blue">Active position</span></td></tr>
+<tr><td><strong>Vicon Industries</strong></td><td>US security/surveillance</td><td>13D filed</td><td>Various</td><td>13D on record</td><td><span class="tag tag-blue">Active position</span></td></tr>
+<tr><td><strong>Colabor Group</strong></td><td>Canadian food distribution</td><td>13D filed</td><td>Various</td><td>13D on record</td><td><span class="tag tag-blue">Active position</span></td></tr>
+<tr><td><strong>Titan Logix</strong></td><td>Canadian industrial tech</td><td>13D filed</td><td>Various</td><td>13D on record</td><td><span class="tag tag-blue">Active position</span></td></tr>
+</table>
+
+<div class="implication">
+<strong>Pattern analysis:</strong> Zucker takes 5-30% positions in small/micro-cap companies. She places board representatives (Johnston). She holds for long periods. When an offer comes at fair value, she supports it (Fyffes, FR Bison). When an offer is undervalued, she fights it aggressively — including litigation, competing bids, and class actions (Bowl America). She has NEVER blocked a fair-value transaction. The FIH holding (~£8.8m at 245p) is immaterial relative to her $2.2bn net worth.
+</div>
+
+<h2>4. The Bowl America Case — Deep Dive</h2>
+<p>This is the most important precedent for Project Atlas because it reveals exactly how Zucker behaves when she believes a company is being sold too cheaply.</p>
+
+<div class="card">
+<div class="card-title">Timeline</div>
+<strong>Jan 2021:</strong> Bowlero signs letter of intent to acquire Bowl America for $44m ($8.53/share)<br>
+<strong>May 2021:</strong> Definitive merger agreement announced. Zucker holds 7.4% of Class A<br>
+<strong>Jun 2021:</strong> Zucker files amended 13D. Through her lawyer Christopher J. Hubbert (Kohrman Jackson & Krantz), she calls the deal an <strong>"egregious takeunder"</strong> and the price <strong>"grossly undervalued"</strong><br>
+<strong>Jun 2021:</strong> Hubbert's letter to the board argues: "Bowl America is debt-free, has significant cash reserves, and valuable real estate holdings... Mrs. Zucker wonders what has caused the board to lose so much faith"<br>
+<strong>Jul 2021:</strong> Zucker considers launching her own competing bid but faces "outrageous" break-up fee of $5.1m (11.7% of deal value). She calls the no-shop provision and board lock-up agreements evidence of a "flawed sales process"<br>
+<strong>Jul 2021:</strong> Further 13D amendment: Zucker "is committed to taking all necessary actions to create an alternative... including (i) requesting information, (ii) making a bid to acquire, (iii) opposing shareholder approval, (iv) exercising appraisal rights, (v) seeking injunction, (vi) bringing fiduciary duty action"<br>
+<strong>Aug 2021:</strong> Merger completes despite Zucker's opposition (controlling Class B shareholders voted in favour)<br>
+<strong>Aug 2021:</strong> Zucker files class action: <em>Zucker v. Bowl America</em>, Case No. 1:21-cv-01967-SAG (D. Md.)<br>
+<strong>Jun 2023:</strong> Class certified. Cohen Milstein appointed co-class counsel<br>
+<strong>Dec 2024:</strong> Court grants final approval of <strong>$2.2m settlement</strong>
+</div>
+
+<div class="warning">
+<strong>Warning for Project Atlas:</strong> Zucker will fight undervaluation with every tool available — litigation, competing bids, injunctions, appraisal rights, class actions. If you offer below her perception of fair value, expect the same treatment. Her lawyer (Hubbert) is experienced and aggressive. The 30% premium (318p on 245p) must be genuinely defensible as fair value. A 20% premium (294p) is almost certainly insufficient and could trigger Bowl America-style opposition.
+</div>
+
+<div class="positive">
+<strong>Positive for Project Atlas:</strong> The Bowl America case also confirms she is NOT a passive blocker. She didn't just say no — she tried to buy the company herself. She's an active, engaged, price-sensitive investor who wants to maximise value. If your offer is fair, she'll engage. The Fyffes irrevocable undertaking proves she can and will support a deal at the right price.
+</div>
+
+<h2>5. The Johnston Channel</h2>
+
+<div class="card">
+<div class="card-title">Robert B. Johnston — The Key Intermediary</div>
+<strong>Title:</strong> Chief Strategy Officer, The InterTech Group, Inc.<br>
+<strong>Education:</strong> Bachelor's, Concordia University (Montreal)<br>
+<strong>Role at InterTech:</strong> Long-serving executive. Manages the trust's public equity portfolio and board representation. Was CEO of Hudson's Bay Company under Zucker ownership.<br>
+<strong>Board seats (current/former):</strong> FIH Group PLC (as Zucker Trust representative), formerly Fyffes plc (as Zucker representative)<br>
+<strong>M&A track record:</strong> Led InterTech's sale of HBC to NRDC ("tremendous return on investment"). Managed the Fyffes irrevocable undertaking process. Identified HBC as "an undervalued situation" before acquisition.<br>
+<strong>Style:</strong> Described by Post & Courier as the person who "followed up with an exceptionally good offer" when selling HBC. Deal-oriented, commercially minded.<br><br>
+<span class="source">Sources: SEC filings, Post & Courier, ZoomInfo, SignalHire (confirms current CSO title at InterTech)</span>
+</div>
+
+<div class="implication">
+<strong>Implication:</strong> Johnston is the gating person for this entire deal. He manages the FIH board seat on behalf of Zucker. He has personally executed the two most relevant precedent transactions (HBC sale, Fyffes undertaking). He described HBC as "undervalued" before acquisition — he thinks in value terms. Approach him with a clear value proposition (PHFC sold at 12.6x, rump available at 6.2x, 30% premium to market) and let him run the internal analysis for Zucker. He is not a passive director — he is an active deal-maker.
+</div>
+
+<h2>6. Political & Philanthropic Profile</h2>
+
+<div class="grid">
+<div class="card">
+<div class="card-title">Political</div>
+<strong>Party:</strong> Republican. Consistent donor since at least 2008<br>
+<strong>Notable:</strong> $1k to McCain (2008), $5k to SC Republican Party (2010), $10k to NRCC (2011), $5k to RNC (2012). Endorsed Mitt Romney (2012), co-chaired Jeb Bush's SC campaign (2016), endorsed Nikki Haley (2023). $12.9k to Republican recipients in 2020<br>
+<strong>Advocacy:</strong> Limited government, reduced regulatory burden on manufacturing. Actively lobbying on tariff impacts (2025/2026)<br><br>
+<span class="source">Source: FEC filings, Grokipedia, Post & Courier</span>
+</div>
+<div class="card">
+<div class="card-title">Philanthropy</div>
+<strong>Focus areas:</strong> Education, Holocaust remembrance, healthcare, community development<br>
+<strong>Key donations:</strong> $4m to The Citadel (School of Education named after Zucker family). Trustee: University of Florida, Jewish Endowment Fund, Saul Alexander Foundation. Board: Coastal Community Foundation, Trident United Way, MUSC Foundation, Porter-Gaud School<br>
+<strong>Personal values:</strong> Daughter of Holocaust survivors. Describes herself as driven by "tikkun olam" (repairing the world). Emphasises values-driven leadership, humility, community impact<br>
+<strong>First woman:</strong> Chair of Charleston Metro Chamber of Commerce. CEO of Hudson's Bay Company (338-year history)<br><br>
+<span class="source">Sources: Wikipedia, College of Charleston, Columbia Business Monthly, Open Door Philanthropy podcast</span>
+</div>
+</div>
+
+<h2>7. Recent Activity & Current Mindset</h2>
+
+<div class="card">
+<div class="card-title">2025-2026 Context</div>
+<strong>Tariff concerns:</strong> In a May 2025 interview, Zucker said "being a business executive is one of the harder things at this moment because of the tariff situation... two of our businesses are both in South Carolina and they're manufacturing operations that will be incredibly impacted." She is actively sending teams to Washington to lobby the SC congressional delegation.<br><br>
+<strong>Investment philosophy (recent):</strong> "You have to be so careful today because the stock market isn't what it used to be. It's very volatile. You have to watch and be careful, and then you have to look for alternative investments. You have to be able to look at all possibilities."<br><br>
+<strong>New position (Nov 2024):</strong> TIGH II acquired 5%+ of American Shared Hospital Services for $1m. Standard 13D boilerplate about "exploring alternatives including extraordinary corporate transactions."<br><br>
+<strong>Son Jonathan:</strong> Now President of InterTech. Succession appears underway. Anita stepped back from CEO to Chair. Jonathan and Jay Tiedemann (EVP & COO) are running day-to-day operations.<br><br>
+<span class="source">Sources: Post & Courier (Aiken Standard), SEC 13D (AMS), SignalHire</span>
+</div>
+
+<div class="implication">
+<strong>Implication:</strong> Zucker is actively thinking about portfolio rationalisation and "alternative investments." Her manufacturing businesses face tariff headwinds. She may be more receptive to monetising non-core positions (like FIH) to redeploy capital into her core industrial operations or new opportunities. The FIH holding at ~£8.8m is a rounding error on her $2.2bn net worth — this is not a position she's emotionally attached to. It's a Jerry-era legacy holding managed by Johnston.
+</div>
+
+<h2>8. Risk Assessment — What Could Go Wrong</h2>
+
+<table>
+<tr><th>Risk</th><th>Severity</th><th>Assessment</th></tr>
+<tr><td>Zucker perceives offer as undervalued</td><td><span class="tag tag-red">HIGH</span></td><td>Bowl America shows she will fight. The 30% premium must be defensible. Consider 35-40% if needed.</td></tr>
+<tr><td>Johnston advises against sale</td><td><span class="tag tag-amber">MED</span></td><td>Johnston is a deal-maker (HBC, Fyffes). Unlikely to block a fair offer. But he may negotiate hard.</td></tr>
+<tr><td>Emotional/legacy attachment to FIH</td><td><span class="tag tag-amber">MED</span></td><td>Jerry-era holding. Falklands have historical/British resonance. But £8.8m is immaterial to her.</td></tr>
+<tr><td>Political/reputational concern (PE buying Falklands)</td><td><span class="tag tag-amber">MED</span></td><td>Zucker is values-driven. A "PE fund strips Falklands monopoly" story could concern her. Frame as community partnership.</td></tr>
+<tr><td>Trust structure prevents sale</td><td><span class="tag tag-green">LOW</span></td><td>She has sole dispositive power. No structural impediment.</td></tr>
+<tr><td>Jonathan Zucker blocks (succession dynamics)</td><td><span class="tag tag-green">LOW</span></td><td>Jonathan runs InterTech operations. FIH is not a strategic asset for InterTech. No reason to block.</td></tr>
+</table>
+
+<h2>9. Approach Strategy — Recommendations</h2>
+
+<div class="card" style="border-top:3px solid var(--teal)">
+<div class="card-title" style="color:var(--teal)">Recommended Approach</div>
+<strong>Channel:</strong> Via R.B. Johnston (Chief Strategy Officer, InterTech). He sits on the FIH board. He has executed both precedent transactions (HBC, Fyffes). He is the natural first contact.<br><br>
+<strong>Framing:</strong> "Fair value offer at a premium to market, validated by a closed comparable transaction within the same holdco (PHFC at 12.6x). The rump portfolio is available at a significant discount to intrinsic value. We believe a take-private and simplification unlocks value for all shareholders including the trust."<br><br>
+<strong>What NOT to say:</strong> Don't mention "stripping" or "monopoly pricing." Don't position this as an extraction play. Zucker is values-driven and her lawyer's Bowl America letters emphasise good stewardship and fair treatment of minority shareholders. Frame as partnership and value realisation.<br><br>
+<strong>Premium range:</strong> Start at 30% (318p). Be prepared to go to 40% (343p) if Johnston pushes back. At 40%, entry multiple is 7.0x — still highly attractive. At 50% (368p / 7.7x) returns compress but deal still works.<br><br>
+<strong>Timing:</strong> Weeks 1-4 of the action plan. Zero cost. Pure optionality. If Johnston says "not interested," you've lost nothing. If he says "what's the number?", you have a deal.
+</div>
+
+<h2>10. Key Contacts</h2>
+
+<div class="card">
+<div class="card-title">Primary</div>
+<strong>R.B. Johnston</strong> — Chief Strategy Officer, The InterTech Group, Inc.<br>
+Address: 4838 Jenkins Avenue, North Charleston, SC 29405<br>
+Phone: (843) 744-5174 (InterTech main)<br>
+Education: Concordia University (Montreal)<br>
+FIH board member. Manages the Zucker Trust's FIH position. Former CEO of Hudson's Bay Company.
+</div>
+
+<div class="card">
+<div class="card-title">Secondary</div>
+<strong>Christopher J. Hubbert</strong> — Partner, Kohrman Jackson & Krantz LLP<br>
+Zucker's personal legal counsel for SEC filings and M&A matters. Authored all Bowl America correspondence. Would likely be involved in any FIH transaction negotiation on Zucker's side.
+</div>
+
+<h2>10. Approach Plan — How to Reach Anita Zucker</h2>
+
+<div class="card" style="border-top:3px solid var(--red)">
+<div class="card-title" style="color:var(--red)">Rule #1: You Do Not Contact Anita Directly</div>
+She is a $2.2bn billionaire, Chair of a $3bn revenue conglomerate, trustee of a university, and a major political donor. Cold outreach to her will be ignored or, worse, create a negative first impression that poisons the deal. Everything goes through Johnston.
+</div>
+
+<h3>Path A: Johnston Direct (Highest Probability)</h3>
+<div class="card">
+<div class="card-title">Route</div>
+<strong>Who:</strong> Robert Bruce Johnston — Chief Strategy Officer, InterTech Group. Non-Executive Director, FIH Group PLC. Chairman, Supremex Inc. Director: RGC Resources, Swiss Water Decaffeinated Coffee, Colabor.<br><br>
+<strong>Why him:</strong> He is Zucker's M&A executor. He ran the HBC sale. He gave the Fyffes irrevocable undertaking. He sits on the FIH board. His RGC Resources bio explicitly states he is "responsible for merger and acquisition activities, investments and communications" at InterTech. He IS the person who handles inbound approaches on Zucker's portfolio companies. This is literally his job.<br><br>
+<strong>Contact details (public):</strong><br>
+&bull; InterTech Group: (843) 744-5174 (main switchboard)<br>
+&bull; Address: 4838 Jenkins Avenue, North Charleston, SC 29405<br>
+&bull; Email domain: @intertechsc.com (per ZoomInfo: j***@intertechsc.com — likely johnston@intertechsc.com or rjohnston@intertechsc.com)<br>
+&bull; LinkedIn: Search "Robert Johnston InterTech Group" — he may not have a prominent profile but try<br>
+&bull; FIH Group: He is listed as a director. FIH's registered office and company secretary can forward correspondence<br><br>
+<strong>Approach method (ranked by effectiveness):</strong><br>
+1. <strong>Letter via FIH registered office.</strong> Write a formal letter addressed to "R.B. Johnston, Non-Executive Director, FIH Group PLC" via the company secretary. This is the professional, expected channel for a shareholder/acquirer approach. Mark it "Private & Confidential — for the attention of R.B. Johnston only." He will open it because it's his board responsibility.<br>
+2. <strong>Direct email to InterTech.</strong> Try johnston@intertechsc.com and rjohnston@intertechsc.com. Short, professional. Reference the FIH board role specifically. Attach nothing — just request a call.<br>
+3. <strong>Phone InterTech switchboard.</strong> Call (843) 744-5174, ask for Robert Johnston's office. He has an assistant. Leave a message referencing FIH Group specifically — that will get flagged.<br>
+4. <strong>LinkedIn InMail.</strong> If you can identify his LinkedIn profile. Lower probability but zero cost.<br>
+</div>
+
+<h3>Path B: Via FIH Group Board / Company Secretary</h3>
+<div class="card">
+<div class="card-title">Route</div>
+<strong>Who:</strong> Stuart Munro (CEO, FIH Group) or the FIH Company Secretary<br><br>
+<strong>Method:</strong> Write to FIH Group PLC at their registered office. Request that a letter be forwarded to R.B. Johnston in his capacity as Non-Executive Director. Under UK company law, the company secretary is obliged to forward correspondence addressed to named directors. This is a legitimate, standard channel used in pre-approach situations.<br><br>
+<strong>FIH registered office:</strong> Check Companies House for current registered address. Alternatively, use the contact details on fihplc.com.<br><br>
+<strong>Advantage:</strong> Creates a paper trail. Johnston knows you've gone through proper channels. Signals seriousness.<br>
+<strong>Disadvantage:</strong> Stuart Munro (CEO) may see the letter first and could react defensively to a take-private approach before you've secured Zucker's support.
+</div>
+
+<h3>Path C: Via Johnston's Other Board Seats (Lateral Approach)</h3>
+<div class="card">
+<div class="card-title">Route</div>
+Johnston sits on multiple boards. Each creates a potential contact vector:<br><br>
+<strong>Supremex Inc.</strong> (TSX: SXP) — Johnston is Chairman. Canadian packaging company. Publicly listed. His contact details may be in Supremex's proxy circular or investor relations materials.<br>
+<strong>RGC Resources</strong> (NASDAQ: RGCO) — Johnston appointed to board April 2022. Virginia gas utility. Board contact info likely in proxy materials.<br>
+<strong>Swiss Water Decaffeinated Coffee</strong> (TSX: SWP) — Director since 2020. Canadian specialty food. Proxy materials will list board contacts.<br><br>
+<strong>Method:</strong> Pull the most recent proxy circular for any of these companies. It will contain either a direct contact address for Johnston or a method to contact directors. A short letter via one of these boards, referencing your interest in discussing FIH Group, would reach him within days.<br><br>
+<strong>Advantage:</strong> Avoids going through FIH management. Reaches Johnston in a context where he's clearly identified as a named individual (not hidden behind a trust structure).
+</div>
+
+<h3>Path D: Via Hubbert (Zucker's Lawyer)</h3>
+<div class="card">
+<div class="card-title">Route</div>
+<strong>Who:</strong> Christopher J. Hubbert — Partner, Kohrman Jackson &amp; Krantz LLP (Cleveland, OH)<br><br>
+<strong>Why:</strong> Hubbert authored every piece of Bowl America correspondence on Zucker's behalf. He filed all the SEC amendments. He drafted the class action complaint. He is Zucker's go-to counsel for public equity M&A matters. If you write to him and reference the FIH position, he will relay it to Zucker/Johnston.<br><br>
+<strong>When to use:</strong> Only if Paths A-C fail. Approaching via a lawyer first can seem adversarial. But it's a valid backup — Hubbert knows the trust's public equity portfolio intimately and will understand immediately what you're proposing.<br><br>
+<strong>Contact:</strong> Kohrman Jackson &amp; Krantz LLP, Cleveland, OH. Hubbert's name is on all SEC filings. KJK's website will have his direct contact.
+</div>
+
+<h3>Path E: Network Routes (Warm Introduction)</h3>
+<div class="card">
+<div class="card-title">Route</div>
+<strong>Charleston business community.</strong> Zucker is deeply embedded — past President of Charleston Metro Chamber of Commerce, founder of the Education Foundation, board member of Coastal Community Foundation, trustee of the Saul Alexander Foundation and Jewish Endowment Fund. Anyone in Charleston business, Jewish community, or education circles likely knows her or can reach Johnston.<br><br>
+<strong>University of Florida.</strong> She is a trustee and chairs the capital campaign. UF business school or alumni network could be a connection point if you or anyone in your network is UF-affiliated.<br><br>
+<strong>Concordia University (Montreal).</strong> Johnston's alma mater. Canadian business network — he's also chairman of Supremex (Montreal HQ) and director of Swiss Water (Vancouver). Any Canadian PE or advisory contacts could potentially reach him.<br><br>
+<strong>Republican donor network.</strong> Zucker is a prominent SC Republican donor (endorsed Haley, Bush, Romney). Political fundraising circles in SC would know her. This is a long shot but worth noting if you have any US political connections.
+</div>
+
+<h3>Recommended Sequence</h3>
+<div class="card" style="border-top:3px solid var(--teal)">
+<div class="card-title" style="color:var(--teal)">Action Plan — Weeks 1-4</div>
+<table>
+<tr><th>Week</th><th>Action</th><th>Cost</th><th>Notes</th></tr>
+<tr><td>1</td><td>Email Johnston at InterTech (try both email variants)</td><td>£0</td><td>Short, professional. Reference FIH board role. Request 15-min call.</td></tr>
+<tr><td>1</td><td>Pull Supremex / RGC proxy circulars for Johnston contact details</td><td>£0</td><td>Public documents. SEDAR+ (Canada) and SEC EDGAR (US).</td></tr>
+<tr><td>2</td><td>If no response: formal letter via FIH registered office to Johnston</td><td>~£5</td><td>"Private & Confidential — for the attention of R.B. Johnston"</td></tr>
+<tr><td>2</td><td>LinkedIn search for Johnston. Try InMail if found.</td><td>£0</td><td>Low probability but zero cost.</td></tr>
+<tr><td>3</td><td>If no response: call InterTech switchboard (843) 744-5174</td><td>~£2</td><td>Ask for Johnston's office. Leave message referencing FIH.</td></tr>
+<tr><td>3</td><td>Letter via Supremex or RGC Resources board contact</td><td>~£5</td><td>Lateral approach if FIH/InterTech channels silent.</td></tr>
+<tr><td>4</td><td>If all above fail: approach Hubbert at KJK</td><td>£0</td><td>Last resort. Professional but more adversarial.</td></tr>
+</table>
+<br>
+<strong>Total cost: &lt;£20. Total time: 4 weeks. If Johnston engages at any point, you have your channel to Zucker.</strong>
+</div>
+
+<h3>What to Say When You Reach Johnston</h3>
+<div class="card">
+<div class="card-title">Script Framework</div>
+<em>"Mr Johnston, I'm reaching out in your capacity as a non-executive director of FIH Group. I've been working on a detailed analysis of FIH following the PHFC disposal at 12.6x, and I believe there's a significant opportunity to unlock value for all shareholders through a take-private and simplification of the group. I'd welcome the chance to share my work with you and understand the trust's perspective. Would you have 15 minutes for a call?"</em><br><br>
+<strong>Do NOT:</strong> Mention "strip," "monopoly pricing," "PE fund," or anything that sounds extractive. Johnston will relay your tone to Zucker. Keep it about "value for all shareholders" and "simplification" — language that mirrors how the Fyffes and HBC deals were framed.<br><br>
+<strong>Do:</strong> Reference the PHFC 12.6x as the anchor. Johnston sat on the board that approved the PHFC sale. He knows the number. He knows what it implies about the rump. Let him connect the dots.
+</div>
+
+<h2>11. Key Contacts (Complete)</h2>
+
+<div class="grid">
+<div class="card">
+<div class="card-title">Primary Target</div>
+<strong>R.B. (Robert Bruce) Johnston</strong><br>
+Chief Strategy Officer, The InterTech Group, Inc.<br>
+Non-Executive Director, FIH Group PLC<br>
+Chairman, Supremex Inc. (TSX: SXP)<br>
+Director: RGC Resources (NASDAQ: RGCO), Swiss Water (TSX: SWP), Colabor<br>
+Education: Concordia University, Montreal<br>
+InterTech: (843) 744-5174 | 4838 Jenkins Ave, N. Charleston, SC 29405<br>
+Email: likely johnston@intertechsc.com or rjohnston@intertechsc.com
+</div>
+<div class="card">
+<div class="card-title">Legal Counsel</div>
+<strong>Christopher J. Hubbert</strong><br>
+Partner, Kohrman Jackson &amp; Krantz LLP<br>
+Cleveland, OH<br>
+Zucker's personal counsel for SEC filings and M&A matters<br>
+Authored all Bowl America correspondence and class action filing<br>
+Would be involved in any FIH transaction negotiation on Zucker's side
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Do Not Contact Directly</div>
+<strong>Anita G. Zucker</strong> — Chair &amp; CEO, InterTech Group. All approaches go through Johnston. She delegates portfolio management to him.<br>
+<strong>Jonathan Zucker</strong> — President, InterTech Group. Runs operations. FIH is not his domain — it's Johnston's.<br>
+<strong>Stuart Munro</strong> — CEO, FIH Group. Do not alert management to a take-private approach before securing Zucker support. Munro may react defensively or leak.
+</div>
+
+<p style="margin-top:32px;font-size:10px;color:var(--faint);font-family:'IBM Plex Mono',monospace">
+All information sourced from public records: SEC EDGAR (13D/13G filings), US District Court for the District of Maryland (Case 1:21-cv-01967-SAG), Forbes, Post & Courier, Wikipedia, FEC contribution records, LinkedIn, ZoomInfo, SignalHire, MarketScreener, RGC Resources press releases, company websites. No non-public information used. Prepared for Project Atlas, April 2026.
+</p>
+
+</body>
+</html>
